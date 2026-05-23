@@ -1,0 +1,12 @@
+# Local environment (keep .env.example)
+.env
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Built frontend copied here for production serving
+public/

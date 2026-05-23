@@ -1,0 +1,19 @@
+[Unit]
+Description=Robot Control Server (Express + Arduino + Webcam)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/pi/Robot/backend
+Environment=ARDUINO_PORT=/dev/ttyACM0
+Environment=PORT=3000
+Environment=VIDEO_DEVICE=/dev/video0
+Environment=VIDEO_SIZE=640x480
+Environment=VIDEO_FRAMERATE=15
+ExecStart=/usr/bin/npm start
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
